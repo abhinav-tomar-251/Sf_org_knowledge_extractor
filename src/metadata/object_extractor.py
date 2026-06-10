@@ -1,4 +1,4 @@
-import json
+from src.utils.file_utils import save_json
 
 def export_global_describe(
     sf,
@@ -7,22 +7,20 @@ def export_global_describe(
 
     data = sf.describe()
 
-    path = output_folder / "global_describe.json"
-
-    with open(path, "w") as f:
-        json.dump(
-            data,
-            f,
-            indent=2
-        )
-
+    save_json(
+        output_folder /
+        "global_describe.json",
+        data
+    )
 
 def export_object_descriptions(
     sf,
     output_folder
 ):
 
-    object_folder = output_folder / "objects"
+    object_folder = (
+        output_folder / "objects"
+    )
 
     object_folder.mkdir(
         exist_ok=True
@@ -41,25 +39,20 @@ def export_object_descriptions(
                 name
             ).describe()
 
-            with open(
+            save_json(
                 object_folder /
                 f"{name}.json",
-                "w"
-            ) as f:
-
-                json.dump(
-                    desc,
-                    f,
-                    indent=2
-                )
+                desc
+            )
 
             print(
-                f"Downloaded {name}"
+                f"Downloaded object: {name}"
             )
 
         except Exception as e:
 
             print(
-                f"Failed {name}",
-                e
+                f"Failed object: {name}"
             )
+
+            print(e)
