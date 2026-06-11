@@ -3,8 +3,8 @@ from src.utils.file_utils import save_json
 
 def export_integration_metadata(sf, output_folder):
     """
-    Extracts external communication configuration structures. Named Credentials are queried
-    via standard Tooling/SOQL. Remote Site Settings are documented to be fetched in the Metadata API phase.
+    Extracts external communication configuration structures.
+    Queries Named/External Credentials, External Services, and Remote Site Settings.
     """
     integration_folder = output_folder / "integration"
     integration_folder.mkdir(exist_ok=True)
@@ -25,6 +25,29 @@ def export_integration_metadata(sf, output_folder):
         except Exception as e2:
             print(f"Failed to download Named Credentials: {e2}")
 
-    # Note: Remote Site Settings are metadata-only objects and cannot be queried via
-    # standard SOQL or Tooling API. They will be retrieved in the next phase using the Metadata API retriever.
-    print("Skipping Remote Site Settings (requires Metadata API retriever in Phase 2)")
+    # 2. External Credentials
+    try:
+        ec_query = "SELECT Id, DeveloperName, MasterLabel, AuthenticationProtocol FROM ExternalCredential"
+        ec = tooling_query(sf, ec_query).get("records", [])
+        save_json(integration_folder / "external_credentials.json", ec)
+        print(f"Downloaded {len(ec)} External Credentials")
+    except Exception as e:
+        print(f"Failed to download External Credentials (skipping): {e}")
+
+    # 3. External Service Registrations
+    try:
+        es_query = "SELECT Id, DeveloperName, MasterLabel, RegistrationProviderType, SystemModstamp FROM ExternalServiceRegistration"
+        es = tooling_query(sf, es_query).get("records", [])
+        save_json(integration_folder / "external_services.json", es)
+        print(f"Downloaded {len(es)} External Service Registrations")
+    except Exception as e:
+        print(f"Failed to download External Services (skipping): {e}")
+
+    # 4. Remote Site Settings
+    try:
+        rss_query = "SELECT Id, SiteName, EndpointUrl, IsActive, Description FROM RemoteSiteSetting"
+        rss = tooling_query(sf, rss_query).get("records", [])
+        save_json(integration_folder / "remote_site_settings.json", rss)
+        print(f"Downloaded {len(rss)} Remote Site Settings")
+    except Exception as e:
+        print(f"Failed to query RemoteSiteSetting via Tooling API (will rely on Phase 2 XMLs): {e}")
