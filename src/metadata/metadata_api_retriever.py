@@ -83,11 +83,19 @@ def build_full_unpackage(sf):
             'ConnectedApp': ['*'],
             'RemoteSiteSetting': ['*'],
             'NamedCredential': ['*'],
+            'ExternalCredential': ['*'],
+            'ExternalServiceRegistration': ['*'],
             'AuthProvider': ['*'],
 
-            # Experience / Communities
+            # Experience / Communities (Experience Cloud)
             'Network': ['*'],
             'ExperienceBundle': ['*'],
+            'CustomSite': ['*'],
+            'SiteDotCom': ['*'],
+
+            # Entitlement Management
+            'SlaProcess': ['*'],
+            'MilestoneType': ['*'],
 
             # Reports & Dashboards
             'Report': ['*'],
@@ -113,7 +121,13 @@ def build_full_unpackage(sf):
             'Queue': ['*'],
             'Group': ['*'],
             'Skill': ['*'],
-            'ProfileSkill': ['*']
+            'ProfileSkill': ['*'],
+
+            # Data Cloud ( CDP ) Components
+            'DataCloudConnector': ['*'],
+            'DataCloudDataModelRelation': ['*'],
+            'CalculatedInsight': ['*'],
+            'IdentityResolutionProcess': ['*']
         }
         
     return unpackaged
