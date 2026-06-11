@@ -1,2 +1,7 @@
 # *server.key
 *.env
+*__pycache__
+*venv
+planner
+*certs
+*metadata_snapshots
