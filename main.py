@@ -76,7 +76,7 @@ def main():
     # ---------------------------------
     # SNAPSHOT
     # ---------------------------------
-    snapshot = create_snapshot_folder()
+    snapshot = create_snapshot_folder(sf)
 
     print(
         f"Snapshot folder created: "
