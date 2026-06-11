@@ -22,6 +22,8 @@ from src.metadata.security_extractor import export_security_model
 from src.metadata.ui_extractor import export_ui_metadata
 from src.metadata.integration_extractor import export_integration_metadata
 from src.metadata.business_process_extractor import export_business_processes
+from src.metadata.validation_rule_extractor import export_validation_rules
+
 
 # Phase 2 Metadata API Extractor
 from src.metadata.metadata_api_retriever import (
@@ -66,6 +68,11 @@ def main():
     )
 
     export_object_descriptions(
+        sf,
+        snapshot
+    )
+
+    export_validation_rules(
         sf,
         snapshot
     )
