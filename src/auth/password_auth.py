@@ -1,7 +1,7 @@
 from simple_salesforce import Salesforce
 from src.config import *
 
-def connect_salesforce():
+def connect_password_auth():
 
     sf = Salesforce(
         username=SF_USERNAME,
