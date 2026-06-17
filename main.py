@@ -26,6 +26,7 @@ from src.metadata.security_extractor import export_security_model
 from src.metadata.ui_extractor import export_ui_metadata
 from src.metadata.integration_extractor import export_integration_metadata
 from src.metadata.business_process_extractor import export_business_processes
+from src.metadata.process_flow_extractor import export_process_flow_metadata
 from src.metadata.validation_rule_extractor import export_validation_rules
 from src.metadata.automation_run_extractor import export_automation_runs
 from src.metadata.marketing_cloud_extractor import export_marketing_cloud
@@ -159,6 +160,14 @@ def main():
     # BUSINESS PROCESSES
     # ---------------------------------
     export_business_processes(
+        sf,
+        snapshot
+    )
+
+    # ---------------------------------
+    # UNIVERSAL PROCESS FLOW EXTRACTION
+    # ---------------------------------
+    export_process_flow_metadata(
         sf,
         snapshot
     )

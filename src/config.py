@@ -13,6 +13,21 @@ AUTH_METHOD = os.getenv(
 )
 
 # -----------------------------
+# PROCESS EXTRACTION
+# -----------------------------
+
+EXTRACT_FIELD_HISTORY = os.getenv(
+    "EXTRACT_FIELD_HISTORY",
+    "true"
+).lower() in ("true", "1", "yes")
+
+FIELD_HISTORY_LIMIT = int(os.getenv(
+    "FIELD_HISTORY_LIMIT",
+    "5000"
+))
+
+
+# -----------------------------
 # PASSWORD AUTH
 # -----------------------------
 

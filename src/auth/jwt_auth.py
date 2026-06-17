@@ -40,6 +40,8 @@ def get_access_token():
         }
     )
 
+    print(response.status_code, response.text)
+
     response.raise_for_status()
 
     return response.json()
